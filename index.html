@@ -244,7 +244,6 @@ footer .logo{font-size:.95rem;color:var(--fg)}
         <tbody>
           <tr><td>Výměna baterie</td><td>od 900 Kč<br><span class="small">Fenix, Epix 1 100–1 600 Kč</span></td><td>900–1 200 Kč</td><td>800–1 100 Kč</td></tr>
           <tr><td>Sklíčko nebo displej</td><td>1 500–3 500 Kč<br><span class="small">podle modelu</span></td><td>1 300–1 900 Kč</td><td>–</td></tr>
-          <tr><td>Nabíjecí kontakty: vyčištění</td><td>200–400 Kč</td><td>200–400 Kč</td><td>200–400 Kč</td></tr>
           <tr><td>Nabíjecí konektor: výměna</td><td>600–900 Kč</td><td>600–900 Kč</td><td>600–900 Kč</td></tr>
           <tr><td>Tlačítka</td><td>450–800 Kč</td><td>450–800 Kč</td><td>450–800 Kč</td></tr>
           <tr><td>Těsnění</td><td>400–600 Kč</td><td>400–600 Kč</td><td>400–600 Kč</td></tr>
@@ -289,8 +288,8 @@ footer .logo{font-size:.95rem;color:var(--fg)}
           <label>E-mail
             <input id="email" name="email" type="email" required autocomplete="email">
           </label>
-          <label>Telefon (nepovinné)
-            <input id="phone" name="telefon" type="tel" autocomplete="tel">
+          <label>Telefon
+            <input id="phone" name="telefon" type="tel" autocomplete="tel" required>
           </label>
           <label>Předání
             <select id="handover" name="predani"><option>Osobně v Praze</option><option>Poštou / Zásilkovnou</option></select>
@@ -363,8 +362,8 @@ footer .logo{font-size:.95rem;color:var(--fg)}
   function say(t,cls){ const s=$("status"); s.textContent=t; s.className="status "+(cls||""); }
   $("f").addEventListener("submit",async e=>{
     e.preventDefault();
-    if(!$("issue").value.trim()||!$("name").value.trim()||!$("email").checkValidity()||!$("email").value.trim()){
-      say("Vyplňte prosím závadu, jméno a platný e-mail.","err"); return;
+    if(!$("issue").value.trim()||!$("name").value.trim()||!$("email").checkValidity()||!$("email").value.trim()||$("phone").value.replace(/\D/g,"").length<9){
+      say("Vyplňte prosím závadu, jméno, platný e-mail a telefon.","err"); return;
     }
     if($("model").value===OTHER&&!$("modelOther").value.trim()){ say("Napište prosím značku a model.","err"); return; }
     if(SCRIPT_URL.includes("DOPLNIT")){ say("Formulář zatím není napojený na tabulku, žádost se neodeslala.","err"); return; }
