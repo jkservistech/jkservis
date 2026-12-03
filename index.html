@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JKservis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<style>
+/* Layout: minimal light sheet, uppercase spaced labels, three square cards with black silhouettes. One deliberate light look. */
+:root{
+  --bg:#f4f2ed; --card:#ebe7e0; --fg:#111111; --muted:#6e6a63; --line:#d4cfc6; --ph:#e2dccf;
+  --font:"Roboto","Helvetica Neue",Arial,system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.in{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+p{margin:0}
+h1,h2,h3{margin:0;text-wrap:balance}
+.label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ph{background:var(--ph);padding:0 .3em;border-radius:2px;white-space:nowrap}
+
+/* header */
+.top{border-bottom:1px solid var(--line)}
+.top .in{display:flex;justify-content:space-between;align-items:center;padding-block:28px}
+.logo{font-weight:700;font-size:1.3rem;letter-spacing:.14em;text-transform:uppercase}
+.nav{display:flex;gap:28px;font-size:.92rem;letter-spacing:.12em;text-transform:uppercase}
+.nav a:hover,.more:hover{text-decoration:underline;text-underline-offset:4px}
+
+main .in{display:flex;flex-direction:column;gap:72px;padding-block:56px 72px}
+section{display:flex;flex-direction:column;gap:24px}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+h2{font-size:1rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.count{color:var(--muted);font-size:.92rem}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:end}
+.intro h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:700;line-height:1.1;letter-spacing:-.01em}
+.intro .lead{font-size:1.08rem;color:#3a3833;max-width:60ch}
+.intro-l{display:flex;flex-direction:column;gap:20px;min-width:0}
+.notice{background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;font-size:.92rem;color:#3a3833}
+.notice b{color:var(--fg)}
+
+/* cards */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:var(--card);display:flex;flex-direction:column;min-width:0}
+.pic{aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;padding:24px}
+.pic svg{width:72%;height:auto;max-height:100%}
+.body{padding:0 32px 30px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:clamp(1.5rem,2.4vw,2rem);font-weight:700;line-height:1.15}
+.card ul{margin:0;padding-left:1.1em;color:#3a3833;font-size:.95rem}
+.foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.foot .brands{color:var(--muted);letter-spacing:.08em;font-size:.88rem}
+.more{letter-spacing:.14em;text-transform:uppercase;font-size:.88rem;color:#4a4740;cursor:pointer;background:none;border:0;font-family:inherit;padding:0}
+
+/* steps */
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.step{border-top:1px solid var(--fg);padding-top:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.step h3{font-size:1.2rem;font-weight:700;line-height:1.25}
+.step p{color:#3a3833;font-size:.95rem}
+
+/* money */
+.money{background:var(--card);padding:32px;display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
+.money .big{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.15}
+.money p{color:#3a3833}
+
+/* contact */
+.contact{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;align-items:start}
+.contact-l{display:flex;flex-direction:column;gap:14px;min-width:0}
+.mail{font-size:1.3rem;font-weight:700;user-select:all;word-break:break-all}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-block;}
+.big2{font-size:1.6rem;font-weight:700;line-height:1.2}
+.prices{overflow-x:auto}
+.prices table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px}
+.prices th{text-align:left;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--fg)}
+.prices td{padding:12px;border-bottom:1px solid var(--line)}
+.prices td:first-child{font-weight:500}
+.btn{font:inherit;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--fg);background:var(--fg);color:var(--bg);padding:11px 18px;cursor:pointer}
+button.btn.ghost{background:transparent;color:var(--fg)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.formbox{background:var(--card);padding:28px;display:flex;flex-direction:column;gap:16px;min-width:0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form .full{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:6px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);min-width:0}
+input,select,textarea{font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:0;padding:9px 10px;width:100%}
+textarea{min-height:84px;resize:vertical}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--font);font-size:.92rem;background:var(--bg);border-left:2px solid var(--fg);padding:12px 14px}
+.status{font-size:.88rem;color:var(--muted);min-height:1.2em}
+.small{color:var(--muted);font-size:.85rem}
+
+/* faq */
+.faq{border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:500;font-size:1.05rem}
+details p{color:#3a3833;margin-top:8px;max-width:70ch}
+
+footer{border-top:1px solid var(--line)}
+footer .in{padding-block:28px 40px;display:flex;flex-direction:column;gap:8px;font-size:.82rem;color:var(--muted)}
+footer .logo{font-size:.95rem;color:var(--fg)}
+
+@media (max-width:900px){
+  .grid3{grid-template-columns:1fr}
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .intro,.money,.contact{grid-template-columns:1fr}
+  .pic{aspect-ratio:16/9}.pic svg{width:auto;height:100%}
+}
+@media (max-width:520px){
+  .grid4,form{grid-template-columns:1fr}
+  .nav{gap:16px;font-size:.8rem}
+  .body{padding:0 22px 24px}
+  .money,.formbox{padding:22px}
+}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.status.err{color:#a3341b}
+.status.ok{color:var(--fg);font-weight:500}
+</style>
+<style>body{margin:0}</style>
+</head>
+<body>
+
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="#">JKservis</a>
+    <nav class="nav"><a href="#ceny">Ceny dílů</a><a href="#kontakt">Kontakt</a></nav>
+  </div>
+</header>
+
+<main>
+<div class="in">
+
+  <section class="intro">
+    <div class="intro-l">
+      <div class="label">Opravy sporttesterů a cyklopočítačů · Praha</div>
+      <h1>Opravím vám hodinky, cyklopočítač nebo radar</h1>
+      <p class="lead">Jsem Jan Kočka, student, a ve volném čase opravuji sportovní elektroniku Garmin a Wahoo. Cenu vždy odsouhlasíme předem.</p>
+    </div>
+    <div class="notice">
+      <div class="label">Neoficiální opravy</div>
+      <p><b>Nejsem autorizovaný servis Garmin ani Wahoo.</b> Opravy dělám ve volném čase. Pokud máte zařízení ještě v záruce, obraťte se nejdřív na prodejce. Otevřením zařízení se záruka obvykle ruší.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Co opravuji</h2><span class="count">3 kategorie</span></div>
+    <div class="grid3">
+
+      <article class="card">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 200 180">
+            <rect x="76" y="0" width="48" height="180" rx="8" fill="#111"/>
+            <circle cx="100" cy="16" r="3" fill="#ebe7e0"/><circle cx="100" cy="164" r="3" fill="#ebe7e0"/><circle cx="100" cy="152" r="3" fill="#ebe7e0"/>
+            <rect x="140" y="62" width="10" height="16" rx="3" fill="#111"/><rect x="140" y="102" width="10" height="16" rx="3" fill="#111"/>
+            <rect x="50" y="62" width="10" height="16" rx="3" fill="#111"/><rect x="50" y="102" width="10" height="16" rx="3" fill="#111"/>
+            <circle cx="100" cy="90" r="48" fill="#111"/>
+            <circle cx="100" cy="90" r="38" fill="#ebe7e0"/>
+            <circle cx="100" cy="90" r="34" fill="#111"/>
+            <text x="100" y="97" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="700" font-size="22" fill="#ebe7e0">7:42</text>
+            <rect x="84" y="106" width="32" height="3" rx="1.5" fill="#ebe7e0"/>
+            <path d="M74 70 A34 34 0 0 1 126 70" stroke="#ebe7e0" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="label">Hodinky</div>
+          <h3>Sporttestery</h3>
+          <ul><li>slabá nebo nafouklá baterie</li><li>nenabíjí, zkorodované kontakty</li><li>nefunkční tlačítko, prasklé sklo</li></ul>
+          <div class="foot"><span class="brands">Forerunner · Fenix · Venu</span><a class="more" href="#kontakt" data-dev="Hodinky">Poslat žádost →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 200 180">
+            <rect x="10" y="158" width="180" height="12" rx="6" fill="#111"/>
+            <rect x="88" y="140" width="24" height="24" fill="#111"/>
+            <rect x="58" y="10" width="84" height="136" rx="16" fill="#111"/>
+            <rect x="68" y="24" width="64" height="94" rx="4" fill="#ebe7e0"/>
+            <text x="100" y="62" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="700" font-size="24" fill="#111">32.4</text>
+            <rect x="74" y="72" width="52" height="2" fill="#111"/>
+            <rect x="76" y="84" width="20" height="10" fill="#111"/><rect x="104" y="84" width="20" height="10" fill="#111"/>
+            <rect x="76" y="100" width="20" height="10" fill="#111"/><rect x="104" y="100" width="20" height="10" fill="#111"/>
+            <rect x="76" y="126" width="18" height="6" rx="3" fill="#ebe7e0"/><rect x="106" y="126" width="18" height="6" rx="3" fill="#ebe7e0"/>
+            <rect x="142" y="40" width="5" height="16" rx="2" fill="#111"/><rect x="53" y="40" width="5" height="16" rx="2" fill="#111"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="label">Cyklistika</div>
+          <h3>Cyklopočítače</h3>
+          <ul><li>baterie vydrží jen desítky minut</li><li>nereaguje dotyk nebo tlačítka</li><li>uvolněný nabíjecí port, bootloop</li></ul>
+          <div class="foot"><span class="brands">Garmin Edge · Wahoo ELEMNT</span><a class="more" href="#kontakt" data-dev="Cyklopočítač">Poslat žádost →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 200 180">
+            <rect x="93" y="0" width="14" height="180" fill="#111"/>
+            <rect x="80" y="40" width="40" height="14" rx="3" fill="#111"/>
+            <rect x="66" y="24" width="68" height="140" rx="28" fill="#111"/>
+            <rect x="78" y="44" width="44" height="36" rx="12" fill="#ebe7e0"/>
+            <rect x="84" y="50" width="32" height="24" rx="8" fill="#111"/>
+            <rect x="80" y="92" width="40" height="54" rx="10" fill="#ebe7e0"/>
+            <rect x="86" y="98" width="28" height="7" rx="3" fill="#111"/>
+            <rect x="86" y="110" width="28" height="7" rx="3" fill="#111"/>
+            <rect x="86" y="122" width="28" height="7" rx="3" fill="#111"/>
+            <rect x="86" y="134" width="28" height="7" rx="3" fill="#111"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="label">Bezpečnost</div>
+          <h3>Radary</h3>
+          <ul><li>nesvítí nebo nenabíjí</li><li>prasklé nebo zatékající pouzdro</li><li>nepáruje se s cyklopočítačem</li></ul>
+          <div class="foot"><span class="brands">Garmin Varia</span><a class="more" href="#kontakt" data-dev="Radar">Poslat žádost →</a></div>
+        </div>
+      </article>
+
+    </div>
+    <p class="small">Seznam závad je orientační. Když si nejste jistí, napište mi a podívám se na to.</p>
+  </section>
+
+  <section id="jak">
+    <div class="head"><h2>Jak to funguje</h2><span class="count">4 kroky</span></div>
+    <div class="grid4">
+      <div class="step"><div class="label">Krok 1</div><h3>Pošlete žádost</h3><p>Ve formuláři dole vyberete zařízení a model, popíšete závadu a necháte mi e-mail.</p></div>
+      <div class="step"><div class="label">Krok 2</div><h3>Řeknu, jestli to půjde</h3><p>Ozvu se obvykle do 2–3 dnů. Napíšu, jaký díl je potřeba a kolik stojí.</p></div>
+      <div class="step"><div class="label">Krok 3</div><h3>Předáte mi zařízení</h3><p>Osobně v Praze, nebo poštou či Zásilkovnou. Dopravu platíte vy.</p></div>
+      <div class="step"><div class="label">Krok 4</div><h3>Opravím a vrátím</h3><p>Obvykle za 1–3 týdny podle dodání dílu. Mám i školu, tak prosím o trpělivost.</p></div>
+    </div>
+  </section>
+
+  <section id="ceny">
+    <div class="head"><h2>Kolik to stojí</h2></div>
+    <div class="money">
+      <div class="big">Orientační ceny</div>
+      <p>Přesnou částku vám napíšu předem, až uvidím, co zařízení potřebuje. Nic neobjednám bez vašeho souhlasu.</p>
+    </div>
+    <div class="prices">
+      <table>
+        <thead><tr><th>Oprava</th><th>Hodinky</th><th>Cyklopočítač</th><th>Radar</th></tr></thead>
+        <tbody>
+          <tr><td>Výměna baterie</td><td>250–500 Kč</td><td>300–600 Kč</td><td>300–500 Kč</td></tr>
+          <tr><td>Nabíjecí kontakty nebo port</td><td>100–250 Kč</td><td>100–300 Kč</td><td>100–250 Kč</td></tr>
+          <tr><td>Sklíčko nebo displej</td><td>200–800 Kč</td><td>400–1 200 Kč</td><td>–</td></tr>
+          <tr><td>Tlačítko, těsnění</td><td>50–200 Kč</td><td>50–200 Kč</td><td>50–200 Kč</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Ceny jsou orientační (odhad) a záleží na modelu a dostupnosti dílu.</p>
+  </section>
+
+  <section id="kontakt">
+    <div class="head"><h2>Kontakt</h2></div>
+    <div class="contact">
+      <div class="contact-l">
+        <div class="big2">Pošlete žádost o opravu</div>
+        <p>Vyberte zařízení, značku a model, popište závadu a nechte mi e-mail. Žádost si projdu a ozvu se vám sám, obvykle do pár dní.</p>
+        <div class="label" style="margin-top:8px">Dotaz mimo formulář</div>
+        <span class="mail">jkservis.tech@gmail.com</span>
+        <p class="small">Údaje použiji jen k domluvě opravy a nikomu je nepředám.</p>
+      </div>
+      <div class="formbox">
+        <form id="f" novalidate>
+          <label>1. Zařízení
+            <select id="dev" name="zarizeni"></select>
+          </label>
+          <label>2. Značka
+            <select id="brand" name="znacka"></select>
+          </label>
+          <label class="full" id="modelWrap">3. Model
+            <select id="model" name="model"></select>
+          </label>
+          <label class="full" id="otherWrap" hidden>Napište značku a model
+            <input id="modelOther" name="modelRucne" placeholder="např. Edge 705">
+          </label>
+          <label class="full">Co nefunguje
+            <textarea id="issue" name="zavada" required placeholder="Co přesně dělá, od kdy, jestli spadlo nebo namoklo…"></textarea>
+          </label>
+          <label>Jméno
+            <input id="name" name="jmeno" required autocomplete="name">
+          </label>
+          <label>E-mail
+            <input id="email" name="email" type="email" required autocomplete="email">
+          </label>
+          <label>Telefon (nepovinné)
+            <input id="phone" name="telefon" type="tel" autocomplete="tel">
+          </label>
+          <label>Předání
+            <select id="handover" name="predani"><option>Osobně v Praze</option><option>Poštou / Zásilkovnou</option></select>
+          </label>
+          <label class="hp" aria-hidden="true">Nevyplňujte<input id="web" name="web" tabindex="-1" autocomplete="off"></label>
+          <div class="full row">
+            <button type="submit" class="btn" id="send">Odeslat žádost</button>
+            <span class="status" id="status" aria-live="polite"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+</div>
+</main>
+
+<footer>
+  <div class="in">
+    <span class="logo">JKservis</span>
+    <span>Jan Kočka · Praha · jkservis.tech@gmail.com · neoficiální opravy ve volném čase</span>
+    <span>Garmin, Forerunner, Fenix, Venu, Edge a Varia jsou ochranné známky společnosti Garmin Ltd. nebo jejích dceřiných společností. Wahoo a ELEMNT jsou ochranné známky Wahoo Fitness. Tato stránka s nimi není nijak spojená.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Sem vlož adresu webové aplikace z Google Apps Script (končí na /exec)
+  const SCRIPT_URL="https://script.google.com/macros/s/AKfycbzPcqvF0O7R3j83qeY9KYOzT9YeePpISPm8PIF1-M3Mi-5zzCcpZII74SlHx7fSjxSH0Q/exec";
+  const $=id=>document.getElementById(id);
+  const DATA={
+    "Cyklopočítač":{
+      "Garmin":["Edge 130 Plus","Edge 520","Edge 530","Edge 540","Edge 830","Edge 840","Edge 1030","Edge 1040","Edge 1050","Edge Explore 2"],
+      "Wahoo":["ELEMNT Bolt (1. gen.)","ELEMNT Bolt v2","ELEMNT Roam","ELEMNT Roam v2","ELEMNT Ace"],
+      "Hammerhead":["Karoo 2","Karoo 3"],
+      "Bryton":["Rider 420","Rider 750","Rider S500"]
+    },
+    "Radar":{
+      "Garmin":["Varia RTL510","Varia RTL515","Varia RVR315","Varia RCT715"],
+      "Bryton":["Gardia R300L"],
+      "Magene":["L508"]
+    },
+    "Hodinky":{
+      "Garmin":["Forerunner 55","Forerunner 165","Forerunner 245","Forerunner 255","Forerunner 265","Forerunner 945","Forerunner 955","Forerunner 965","Fenix 5","Fenix 6","Fenix 7","Fenix 8","Epix","Instinct 2","Venu 2","Venu 3","Vivoactive 4","Vivoactive 5"],
+      "Coros":["Pace 2","Pace 3","Apex 2","Vertix 2"],
+      "Polar":["Pacer Pro","Vantage V2","Grit X"],
+      "Suunto":["Race","9 Peak","5 Peak"]
+    }
+  };
+  const OTHER_BRAND="Jiná značka", OTHER="Jiný model";
+  function fill(sel,vals){sel.textContent="";vals.forEach(v=>{const o=document.createElement("option");o.textContent=v;sel.appendChild(o);});}
+  fill($("dev"),Object.keys(DATA));
+  function setDev(d){ $("dev").value=d; fill($("brand"),Object.keys(DATA[d]).concat([OTHER_BRAND])); setBrand($("brand").value); }
+  function setBrand(b){
+    $("brand").value=b;
+    const models=DATA[$("dev").value][b]||[];
+    fill($("model"),models.concat([OTHER]));
+    $("modelWrap").hidden=models.length===0;
+    if(!models.length)$("model").value=OTHER;
+    syncOther();
+  }
+  function syncOther(){ $("otherWrap").hidden=$("model").value!==OTHER; }
+  $("dev").addEventListener("change",()=>setDev($("dev").value));
+  $("brand").addEventListener("change",()=>setBrand($("brand").value));
+  $("model").addEventListener("change",syncOther);
+  setDev("Cyklopočítač");
+  document.querySelectorAll("[data-dev]").forEach(a=>a.addEventListener("click",()=>setDev(a.dataset.dev)));
+
+  function say(t,cls){ const s=$("status"); s.textContent=t; s.className="status "+(cls||""); }
+  $("f").addEventListener("submit",async e=>{
+    e.preventDefault();
+    if(!$("issue").value.trim()||!$("name").value.trim()||!$("email").checkValidity()||!$("email").value.trim()){
+      say("Vyplňte prosím závadu, jméno a platný e-mail.","err"); return;
+    }
+    if($("model").value===OTHER&&!$("modelOther").value.trim()){ say("Napište prosím značku a model.","err"); return; }
+    if(SCRIPT_URL.includes("DOPLNIT")){ say("Formulář zatím není napojený na tabulku, žádost se neodeslala.","err"); return; }
+    const body=new URLSearchParams(new FormData($("f")));
+    $("send").disabled=true; say("Odesílám…");
+    try{
+      await fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",body});
+      $("f").reset(); setDev("Cyklopočítač");
+      say("Díky, žádost je uložená. Ozvu se vám e-mailem.","ok");
+    }catch(err){
+      say("Žádost se nepodařilo odeslat. Zkuste to prosím znovu za chvíli.","err");
+    }finally{ $("send").disabled=false; }
+  });
+})();
+</script>
+
+</body>
+</html>
