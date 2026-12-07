@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
 <style>
-/* Layout: minimal light sheet, uppercase spaced labels, three square cards with black silhouettes. One deliberate light look. */
+/* Layout: minimal light sheet, uppercase spaced labels, square cards with black silhouettes. One deliberate light look. */
 :root{
   --bg:#f4f2ed; --card:#ebe7e0; --fg:#111111; --muted:#6e6a63; --line:#d4cfc6; --ph:#e2dccf;
   --font:"Roboto","Helvetica Neue",Arial,system-ui,sans-serif;
@@ -56,12 +56,6 @@ h2{font-size:1rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .foot .brands{color:var(--muted);letter-spacing:.08em;font-size:.88rem}
 .more{letter-spacing:.14em;text-transform:uppercase;font-size:.88rem;color:#4a4740;cursor:pointer;background:none;border:0;font-family:inherit;padding:0}
 
-/* steps */
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.step{border-top:1px solid var(--fg);padding-top:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.step h3{font-size:1.2rem;font-weight:700;line-height:1.25}
-.step p{color:#3a3833;font-size:.95rem}
-
 /* money */
 .money{background:var(--card);padding:32px;display:grid;grid-template-columns:1fr 1.3fr;gap:32px;align-items:center}
 .money .big{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;line-height:1.15}
@@ -75,6 +69,8 @@ h2{font-size:1rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .btn{display:inline-block;}
 .big2{font-size:1.6rem;font-weight:700;line-height:1.2}
 .prices{overflow-x:auto}
+.prices + .head{margin-top:16px}
+.no{border-top:1px solid var(--line);padding-top:18px;color:#3a3833;font-size:.95rem}
 .prices table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:520px}
 .prices th{text-align:left;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:10px 12px;border-bottom:1px solid var(--fg)}
 .prices td{padding:12px;border-bottom:1px solid var(--line)}
@@ -92,24 +88,17 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:var(--font);
 .status{font-size:.88rem;color:var(--muted);min-height:1.2em}
 .small{color:var(--muted);font-size:.85rem}
 
-/* faq */
-.faq{border-top:1px solid var(--line)}
-details{border-bottom:1px solid var(--line);padding:16px 0}
-summary{cursor:pointer;font-weight:500;font-size:1.05rem}
-details p{color:#3a3833;margin-top:8px;max-width:70ch}
-
 footer{border-top:1px solid var(--line)}
 footer .in{padding-block:28px 40px;display:flex;flex-direction:column;gap:8px;font-size:.82rem;color:var(--muted)}
 footer .logo{font-size:.95rem;color:var(--fg)}
 
 @media (max-width:900px){
   .grid3{grid-template-columns:1fr}
-  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .intro,.money,.contact{grid-template-columns:1fr}
   .pic{aspect-ratio:16/9}.pic svg{width:auto;height:100%}
 }
 @media (max-width:520px){
-  .grid4,form{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
   .nav{gap:16px;font-size:.8rem}
   .body{padding:0 22px 24px}
   .money,.formbox{padding:22px}
@@ -126,7 +115,7 @@ footer .logo{font-size:.95rem;color:var(--fg)}
 <header class="top">
   <div class="in">
     <a class="logo" href="#">JKservis</a>
-    <nav class="nav"><a href="#ceny">Ceny dílů</a><a href="#kontakt">Kontakt</a></nav>
+    <nav class="nav"><a href="#opravy">Co opravuji</a><a href="#ceny">Ceny</a><a href="#kontakt">Kontakt</a></nav>
   </div>
 </header>
 
@@ -135,18 +124,18 @@ footer .logo{font-size:.95rem;color:var(--fg)}
 
   <section class="intro">
     <div class="intro-l">
-      <div class="label">Opravy sporttesterů a cyklopočítačů · Praha</div>
-      <h1>Opravím vám hodinky, cyklopočítač nebo radar</h1>
-      <p class="lead">Jsem Jan Kočka, student, a ve volném čase opravuji sportovní elektroniku Garmin a Wahoo. Cenu vždy odsouhlasíme předem.</p>
+      <div class="label">Opravy drobné elektroniky · Praha</div>
+      <h1>Opravím vám hodinky, ovladač, sluchátka i displej elektrokola</h1>
+      <p class="lead">Jsem Jan Kočka, student z Prahy, a ve volném čase opravuji drobnou elektroniku. Hlavně sporttestery Garmin a Wahoo, ale taky herní ovladače, bezdrátová sluchátka a elektroniku elektrokol. Cenu vždy odsouhlasíme předem.</p>
     </div>
     <div class="notice">
       <div class="label">Neoficiální opravy</div>
-      <p><b>Nejsem autorizovaný servis Garmin ani Wahoo.</b> Opravy dělám ve volném čase. Pokud máte zařízení ještě v záruce, obraťte se nejdřív na prodejce. Otevřením zařízení se záruka obvykle ruší.</p>
+      <p><b>Nejsem autorizovaný servis žádného výrobce.</b> Opravy dělám ve volném čase. Pokud máte zařízení ještě v záruce, obraťte se nejdřív na prodejce. Otevřením zařízení se záruka obvykle ruší.</p>
     </div>
   </section>
 
-  <section>
-    <div class="head"><h2>Co opravuji</h2><span class="count">3 kategorie</span></div>
+  <section id="opravy">
+    <div class="head"><h2>Co opravuji</h2><span class="count">6 kategorií</span></div>
     <div class="grid3">
 
       <article class="card">
@@ -189,47 +178,92 @@ footer .logo{font-size:.95rem;color:var(--fg)}
         </div>
         <div class="body">
           <div class="label">Cyklistika</div>
-          <h3>Cyklopočítače</h3>
-          <ul><li>baterie vydrží jen desítky minut</li><li>nereaguje dotyk nebo tlačítka</li><li>uvolněný nabíjecí port, bootloop</li></ul>
-          <div class="foot"><span class="brands">Garmin Edge · Wahoo ELEMNT</span><a class="more" href="#kontakt" data-dev="Cyklopočítač">Poslat žádost →</a></div>
+          <h3>Cyklopočítače a radary</h3>
+          <ul><li>baterie vydrží jen desítky minut</li><li>nereaguje dotyk nebo tlačítka</li><li>radar nesvítí, nenabíjí nebo se nepáruje</li></ul>
+          <div class="foot"><span class="brands">Garmin Edge · Varia · Wahoo</span><a class="more" href="#kontakt" data-dev="Cyklopočítač">Poslat žádost →</a></div>
         </div>
       </article>
 
       <article class="card">
         <div class="pic" aria-hidden="true">
           <svg viewBox="0 0 200 180">
-            <rect x="93" y="0" width="14" height="180" fill="#111"/>
-            <rect x="80" y="40" width="40" height="14" rx="3" fill="#111"/>
-            <rect x="66" y="24" width="68" height="140" rx="28" fill="#111"/>
-            <rect x="78" y="44" width="44" height="36" rx="12" fill="#ebe7e0"/>
-            <rect x="84" y="50" width="32" height="24" rx="8" fill="#111"/>
-            <rect x="80" y="92" width="40" height="54" rx="10" fill="#ebe7e0"/>
-            <rect x="86" y="98" width="28" height="7" rx="3" fill="#111"/>
-            <rect x="86" y="110" width="28" height="7" rx="3" fill="#111"/>
-            <rect x="86" y="122" width="28" height="7" rx="3" fill="#111"/>
-            <rect x="86" y="134" width="28" height="7" rx="3" fill="#111"/>
+            <path d="M62 44 H138 A44 44 0 0 1 180 100 L170 146 A20 20 0 0 1 134 152 L118 124 H82 L66 152 A20 20 0 0 1 30 146 L20 100 A44 44 0 0 1 62 44Z" fill="#111"/>
+            <rect x="46" y="74" width="12" height="32" rx="2" fill="#ebe7e0"/><rect x="36" y="84" width="32" height="12" rx="2" fill="#ebe7e0"/>
+            <circle cx="148" cy="74" r="6" fill="#ebe7e0"/><circle cx="148" cy="102" r="6" fill="#ebe7e0"/><circle cx="134" cy="88" r="6" fill="#ebe7e0"/><circle cx="162" cy="88" r="6" fill="#ebe7e0"/>
+            <circle cx="80" cy="114" r="14" fill="#ebe7e0"/><circle cx="80" cy="114" r="8" fill="#111"/>
+            <circle cx="120" cy="114" r="14" fill="#ebe7e0"/><circle cx="120" cy="114" r="8" fill="#111"/>
           </svg>
         </div>
         <div class="body">
-          <div class="label">Bezpečnost</div>
-          <h3>Radary</h3>
-          <ul><li>nesvítí nebo nenabíjí</li><li>prasklé nebo zatékající pouzdro</li><li>nepáruje se s cyklopočítačem</li></ul>
-          <div class="foot"><span class="brands">Garmin Varia</span><a class="more" href="#kontakt" data-dev="Radar">Poslat žádost →</a></div>
+          <div class="label">Hraní</div>
+          <h3>Herní ovladače</h3>
+          <ul><li>drift páčky, postavička se hýbe sama</li><li>nefunkční tlačítko nebo spoušť</li><li>nenabíjí, slabá baterie</li></ul>
+          <div class="foot"><span class="brands">PS5 · PS4 · Xbox · Switch</span><a class="more" href="#kontakt" data-dev="Herní ovladač">Poslat žádost →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 200 180">
+            <rect x="0" y="118" width="200" height="16" rx="8" fill="#111"/>
+            <rect x="62" y="22" width="76" height="92" rx="10" fill="#111"/>
+            <rect x="70" y="32" width="60" height="62" rx="3" fill="#ebe7e0"/>
+            <text x="100" y="64" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="700" font-size="22" fill="#111">25</text>
+            <text x="100" y="80" text-anchor="middle" font-family="Roboto,Arial,sans-serif" font-weight="500" font-size="10" fill="#111">km/h</text>
+            <rect x="74" y="86" width="52" height="4" rx="2" fill="#111"/>
+            <rect x="96" y="98" width="8" height="8" rx="4" fill="#ebe7e0"/>
+            <rect x="26" y="134" width="30" height="34" rx="6" fill="#111"/>
+            <rect x="32" y="140" width="18" height="8" rx="3" fill="#ebe7e0"/><rect x="32" y="152" width="18" height="8" rx="3" fill="#ebe7e0"/>
+            <path d="M150 134 C160 160 180 160 196 170" stroke="#111" stroke-width="6" fill="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="label">Elektrokola</div>
+          <h3>Displeje a ovladače</h3>
+          <ul><li>displej nesvítí nebo hlásí chybu</li><li>nefunkční ovladač na řídítkách</li><li>uvolněný konektor nebo kabel</li></ul>
+          <div class="foot"><span class="brands">Bosch · Shimano · Bafang</span><a class="more" href="#kontakt" data-dev="Elektrokolo">Poslat žádost →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 200 180">
+            <rect x="48" y="78" width="104" height="90" rx="34" fill="#111"/>
+            <rect x="48" y="104" width="104" height="3" fill="#ebe7e0"/>
+            <circle cx="100" cy="134" r="4" fill="#ebe7e0"/>
+            <circle cx="76" cy="40" r="20" fill="#111"/><rect x="70" y="40" width="12" height="46" rx="6" fill="#111"/>
+            <circle cx="124" cy="40" r="20" fill="#111"/><rect x="118" y="40" width="12" height="46" rx="6" fill="#111"/>
+            <circle cx="70" cy="36" r="6" fill="#ebe7e0"/><circle cx="130" cy="36" r="6" fill="#ebe7e0"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="label">Audio</div>
+          <h3>Sluchátka</h3>
+          <ul><li>pouzdro nenabíjí nebo nedrží</li><li>sluchátko vydrží jen chvilku</li><li>uvolněný nabíjecí konektor</li></ul>
+          <div class="foot"><span class="brands">AirPods · Sony · Jabra</span><a class="more" href="#kontakt" data-dev="Sluchátka">Poslat žádost →</a></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="pic" aria-hidden="true">
+          <svg viewBox="0 0 200 180">
+            <rect x="66" y="20" width="8" height="20" fill="#111"/><rect x="66" y="140" width="8" height="20" fill="#111"/><rect x="86" y="20" width="8" height="20" fill="#111"/><rect x="86" y="140" width="8" height="20" fill="#111"/><rect x="106" y="20" width="8" height="20" fill="#111"/><rect x="106" y="140" width="8" height="20" fill="#111"/><rect x="126" y="20" width="8" height="20" fill="#111"/><rect x="126" y="140" width="8" height="20" fill="#111"/><rect x="40" y="56" width="20" height="8" fill="#111"/><rect x="140" y="56" width="20" height="8" fill="#111"/><rect x="40" y="76" width="20" height="8" fill="#111"/><rect x="140" y="76" width="20" height="8" fill="#111"/><rect x="40" y="96" width="20" height="8" fill="#111"/><rect x="140" y="96" width="20" height="8" fill="#111"/><rect x="40" y="116" width="20" height="8" fill="#111"/><rect x="140" y="116" width="20" height="8" fill="#111"/>
+            <rect x="56" y="36" width="88" height="108" rx="6" fill="#111"/>
+            <rect x="70" y="52" width="60" height="76" rx="3" fill="none" stroke="#ebe7e0" stroke-width="3"/>
+            <circle cx="80" cy="62" r="4" fill="#ebe7e0"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="label">Ostatní</div>
+          <h3>Drobná elektronika</h3>
+          <ul><li>studené spoje, ulomený konektor</li><li>výměna baterie</li><li>prostě to přestalo fungovat</li></ul>
+          <div class="foot"><span class="brands">po domluvě</span><a class="more" href="#kontakt" data-dev="Jiná elektronika">Poslat žádost →</a></div>
         </div>
       </article>
 
     </div>
     <p class="small">Seznam závad je orientační. Když si nejste jistí, napište mi a podívám se na to.</p>
-  </section>
-
-  <section id="jak">
-    <div class="head"><h2>Jak to funguje</h2><span class="count">4 kroky</span></div>
-    <div class="grid4">
-      <div class="step"><div class="label">Krok 1</div><h3>Pošlete žádost</h3><p>Vyplňte formulář dole. Ozvu se e-mailem, obvykle do 2–3 dnů.</p></div>
-      <div class="step"><div class="label">Krok 2</div><h3>Potvrdíme cenu</h3><p>Napíšu, co je potřeba a kolik to bude stát. Díl objednám až po vašem souhlasu.</p></div>
-      <div class="step"><div class="label">Krok 3</div><h3>Předáte zařízení</h3><p>Osobně v Praze, nebo Zásilkovnou na vaše náklady.</p></div>
-      <div class="step"><div class="label">Krok 4</div><h3>Opravím a vrátím</h3><p>Zakázky beru podle pořadí. Díly z Číny mohou jít i několik týdnů. Zpátky posílám Zásilkovnou, poštovné se připočte k ceně opravy.</p></div>
-    </div>
+    <p class="no">Neopravuji mobily, notebooky, televize ani velké spotřebiče. U elektrokol řeším displeje, ovladače a konektory, samotné články baterie ne.</p>
   </section>
 
   <section id="ceny">
@@ -240,7 +274,7 @@ footer .logo{font-size:.95rem;color:var(--fg)}
     </div>
     <div class="prices">
       <table>
-        <thead><tr><th>Oprava</th><th>Hodinky</th><th>Cyklopočítač</th><th>Radar</th></tr></thead>
+        <thead><tr><th>Sporttestery</th><th>Hodinky</th><th>Cyklopočítač</th><th>Radar</th></tr></thead>
         <tbody>
           <tr><td>Výměna baterie</td><td>od 900 Kč<br><span class="small">Fenix, Epix 1 100–1 600 Kč</span></td><td>900–1 200 Kč</td><td>800–1 100 Kč</td></tr>
           <tr><td>Sklíčko nebo displej</td><td>1 500–3 500 Kč<br><span class="small">podle modelu</span></td><td>1 300–1 900 Kč</td><td>–</td></tr>
@@ -251,7 +285,20 @@ footer .logo{font-size:.95rem;color:var(--fg)}
         </tbody>
       </table>
     </div>
-    <p class="small">Ceny jsou orientační a záleží na modelu a dostupnosti dílu. Přesnou cenu vám vždy potvrdím předem, ještě než objednám díl. Po otevření zařízení nelze zaručit původní voděodolnost.</p>
+    <div class="prices">
+      <table>
+        <thead><tr><th>Ostatní elektronika</th><th>Oprava</th><th>Cena</th></tr></thead>
+        <tbody>
+          <tr><td>Herní ovladač</td><td>drift: výměna páčky</td><td>500–900 Kč</td></tr>
+          <tr><td>Herní ovladač</td><td>tlačítka, nabíjecí konektor</td><td>400–700 Kč</td></tr>
+          <tr><td>Elektrokolo</td><td>displej, ovladač, konektor</td><td>1 000–3 000 Kč</td></tr>
+          <tr><td>Sluchátka</td><td>baterie v pouzdře</td><td>600–1 000 Kč</td></tr>
+          <tr><td>Sluchátka</td><td>baterie ve sluchátku</td><td>od 800 Kč<br><span class="small">jen u některých modelů</span></td></tr>
+          <tr><td>Drobná elektronika</td><td>cokoli jiného</td><td>po domluvě</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Ceny jsou orientační a záleží na modelu a dostupnosti dílu. Přesnou cenu vám vždy potvrdím předem, ještě než objednám díl. Díly z Číny mohou jít i několik týdnů. Po otevření zařízení nelze zaručit původní voděodolnost.</p>
     <p class="small">Doprava: zařízení mi pošlete Zásilkovnou na své náklady a zpáteční poštovné se připočte k ceně opravy. Z Prahy ho můžete předat osobně.</p>
   </section>
 
@@ -260,7 +307,7 @@ footer .logo{font-size:.95rem;color:var(--fg)}
     <div class="contact">
       <div class="contact-l">
         <div class="big2">Pošlete žádost o opravu</div>
-        <p>Vyberte zařízení, značku a model, popište závadu a nechte mi e-mail. Žádost si projdu a ozvu se vám sám, obvykle do pár dní.</p>
+        <p>Vyberte zařízení, značku a model, popište závadu a nechte mi e-mail. Žádost si projdu a ozvu se vám sám, obvykle do 2–3 dnů. Když vaše zařízení v seznamu není, zvolte „Jiná elektronika“.</p>
         <div class="label" style="margin-top:8px">Dotaz mimo formulář</div>
         <span class="mail">jkservis.tech@gmail.com</span>
         <p class="small">Údaje použiji jen k domluvě opravy a nikomu je nepředám.</p>
@@ -277,7 +324,7 @@ footer .logo{font-size:.95rem;color:var(--fg)}
             <select id="model" name="model"></select>
           </label>
           <label class="full" id="otherWrap" hidden>Napište značku a model
-            <input id="modelOther" name="modelRucne" placeholder="např. Edge 705">
+            <input id="modelOther" name="modelRucne" placeholder="např. Edge 705, JBL Flip 5">
           </label>
           <label class="full">Co nefunguje
             <textarea id="issue" name="zavada" required placeholder="Co přesně dělá, od kdy, jestli spadlo nebo namoklo…"></textarea>
@@ -312,7 +359,7 @@ footer .logo{font-size:.95rem;color:var(--fg)}
   <div class="in">
     <span class="logo">JKservis</span>
     <span>Jan Kočka · Praha · jkservis.tech@gmail.com · neoficiální opravy ve volném čase</span>
-    <span>Garmin, Forerunner, Fenix, Venu, Edge a Varia jsou ochranné známky společnosti Garmin Ltd. nebo jejích dceřiných společností. Wahoo a ELEMNT jsou ochranné známky Wahoo Fitness. Tato stránka s nimi není nijak spojená.</span>
+    <span>Uvedené názvy značek a výrobků (např. Garmin, Wahoo, PlayStation, Xbox, Nintendo Switch, AirPods, Bosch) jsou ochranné známky svých vlastníků. Tato stránka s nimi není nijak spojená.</span>
   </div>
 </footer>
 
@@ -338,11 +385,30 @@ footer .logo{font-size:.95rem;color:var(--fg)}
       "Coros":["Pace 2","Pace 3","Apex 2","Vertix 2"],
       "Polar":["Pacer Pro","Vantage V2","Grit X"],
       "Suunto":["Race","9 Peak","5 Peak"]
-    }
+    },
+    "Herní ovladač":{
+      "Sony PlayStation":["DualSense (PS5)","DualSense Edge (PS5)","DualShock 4 (PS4)"],
+      "Microsoft Xbox":["Xbox Series X|S ovladač","Xbox One ovladač","Xbox Elite Series 2"],
+      "Nintendo":["Joy-Con (Switch)","Joy-Con 2 (Switch 2)","Switch Pro Controller"]
+    },
+    "Elektrokolo":{
+      "Bosch":["Purion","Intuvia","Kiox","Nyon","LED Remote","Kiox 300","Purion 200"],
+      "Shimano STEPS":["Displej SC-E5000","Displej SC-E6100","Displej SC-E7000","Ovladač SW-E6000","Ovladač SW-EN600"],
+      "Bafang":["Displej DP C07","Displej DP C18","Displej DP C240"],
+      "Yamaha":["Displej A","Displej C","Interface X"]
+    },
+    "Sluchátka":{
+      "Apple":["AirPods (2. gen.)","AirPods (3. gen.)","AirPods 4","AirPods Pro","AirPods Pro 2"],
+      "Sony":["WF-1000XM4","WF-1000XM5","WH-1000XM4","WH-1000XM5"],
+      "Jabra":["Elite 75t","Elite 85t","Elite 7 Pro"],
+      "Samsung":["Galaxy Buds2","Galaxy Buds2 Pro","Galaxy Buds FE"]
+    },
+    "Jiná elektronika":{}
   };
   const OTHER_BRAND="Jiná značka", OTHER="Jiný model";
   function fill(sel,vals){sel.textContent="";vals.forEach(v=>{const o=document.createElement("option");o.textContent=v;sel.appendChild(o);});}
-  fill($("dev"),Object.keys(DATA));
+  const ORDER=["Hodinky","Cyklopočítač","Radar","Herní ovladač","Elektrokolo","Sluchátka","Jiná elektronika"];
+  fill($("dev"),ORDER);
   function setDev(d){ $("dev").value=d; fill($("brand"),Object.keys(DATA[d]).concat([OTHER_BRAND])); setBrand($("brand").value); }
   function setBrand(b){
     $("brand").value=b;
@@ -353,6 +419,7 @@ footer .logo{font-size:.95rem;color:var(--fg)}
     syncOther();
   }
   function syncOther(){ $("otherWrap").hidden=$("model").value!==OTHER; }
+  // Kartička „Cyklopočítače a radary“ otevře cyklopočítač; radar jde vybrat ve formuláři.
   $("dev").addEventListener("change",()=>setDev($("dev").value));
   $("brand").addEventListener("change",()=>setBrand($("brand").value));
   $("model").addEventListener("change",syncOther);
